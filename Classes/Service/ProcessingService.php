@@ -662,9 +662,9 @@ class ProcessingService
                     // Move childs if there any
                     $parentPointer = [];
                     $usedElements = [];
-                    // Need complete row here
-                    $row = BackendUtility::getRecordWSOL($sourcePointer['table'], $sourcePointer['foundRecord']['uid']);
-                    $baseNode = $this->getNodeWithTree($sourcePointer['table'], $row, $parentPointer, $sourcePid, $usedElements);
+                    // Need complete row here to determine all child elements
+                    $row = BackendUtility::getRecordWSOL($elementTable, $elementUid);
+                    $baseNode = $this->getNodeWithTree($elementTable, $row, $parentPointer, $sourcePid, $usedElements);
                     foreach ($usedElements['tt_content'] as $uid => $_unused) {
                         $cmdArray['tt_content'][$uid]['move'] = $destinationPid;
                     }
